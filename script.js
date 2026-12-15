@@ -21,7 +21,7 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 // Update these values with your real public profile links and contact email.
 const portfolioContact = {
   email: "palaca90@gmail.com",
-  github: "",
+  github: "https://palaca90-beep.github.io/FINALS-PALACA/",
   linkedin: ""
 };
 
