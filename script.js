@@ -2,32 +2,38 @@
 const menuToggle = document.querySelector("#menuToggle");
 const navLinks = document.querySelector("#navLinks");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-});
-
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
   });
-});
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
+  });
+}
+
+const yearEl = document.querySelector("#year");
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
 
 // Update these values with your real public profile links and contact email.
 const portfolioContact = {
   email: "palaca90@gmail.com",
-  github: "https://palaca90-beep.github.io/FINALS-PALACA/",
+  github: "https://github.com/palaca90-beep",
   linkedin: ""
 };
 
 document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
   link.href = `mailto:${portfolioContact.email}`;
 });
+
 document.querySelectorAll("[data-social]").forEach((link) => {
   const destination = portfolioContact[link.dataset.social];
   if (destination) {
